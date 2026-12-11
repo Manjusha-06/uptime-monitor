@@ -50,9 +50,9 @@ Uptime Monitor solves this. A user registers the URLs or APIs they depend on. Th
 - One central error handler returns clean JSON with correct status codes (400, 401, 404, 409, 500). Stack traces are logged on the server only and never sent to the client.
 
 ## Screenshots
-![Login](image.png)
-![Dashboard](image-1.png)
-![Monitor](image-2.png)
+![Login](image-4.png)
+![Dashboard](image-5.png)
+![Monitor](image-6.png)
 ![Test results](image-3.png)
 
 

@@ -58,7 +58,7 @@ export default function AuthPage({ mode }) {
 
   return (
     <main className="auth-page">
-      <Link className="brand auth-brand" to="/">Pulse<span>.</span></Link>
+      <Link className="brand auth-brand" to="/">Uptime Monitor<span>.</span></Link>
       <section className="auth-card">
         <div className="eyebrow">UPTIME MONITOR</div>
         <h1>{isRegister ? 'Create your account' : 'Welcome back'}</h1>
@@ -84,7 +84,7 @@ export default function AuthPage({ mode }) {
           </button>
         </form>
         <p className="auth-switch">
-          {isRegister ? 'Already have an account?' : 'New to Pulse?'}{' '}
+         {isRegister ? 'Already have an account?' : 'New to Uptime Monitor?'}{' '}
           <Link to={isRegister ? '/login' : '/register'}>{isRegister ? 'Sign in' : 'Create an account'}</Link>
         </p>
       </section>

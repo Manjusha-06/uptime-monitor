@@ -7,7 +7,7 @@ export default function AppLayout() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <Link className="brand" to="/">Pulse<span>.</span></Link>
+        <Link className="brand" to="/">Uptime Monitor<span>.</span></Link>
         <div className="topbar-user">
           {user?.name && <span className="user-name">{user.name}</span>}
           <button className="button button-quiet" onClick={logout}>Sign out</button>

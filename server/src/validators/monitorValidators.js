@@ -17,7 +17,7 @@ const monitorBodyValidators = [
     .exists({ checkFalsy: true })
     .withMessage('URL is required')
     .bail()
-    .isURL({ protocols: ['http', 'https'], require_protocol: true })
+    .isURL({ protocols: ['http', 'https'], require_protocol: true , require_tld: false})
     .withMessage('URL must be a valid HTTP or HTTPS URL'),
   body('intervalMinutes')
     .optional()

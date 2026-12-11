@@ -160,26 +160,41 @@ describe('authentication API', () => {
         json: jest.fn(),
       };
       errorHandler(error, {}, res, jest.fn());
-      return res.json.mock.calls[0][0];
+      return { status: res.status.mock.calls[0][0], body: res.json.mock.calls[0][0] };
     };
 
-    expect(responseFor(new AppError('No access', 403))).toEqual({
-      message: 'No access',
-    });
-    expect(responseFor(new mongoose.Error.ValidationError())).toHaveProperty(
-      'message'
-    );
+    const appError = responseFor(new AppError('No access', 403));
+    expect(appError.status).toBe(403);
+    expect(appError.body).toEqual({ success: false, message: 'No access' });
+
+    const mongooseError = responseFor(new mongoose.Error.ValidationError());
+    expect(mongooseError.status).toBe(400);
+    expect(mongooseError.body.success).toBe(false);
+
     const duplicate = new Error('duplicate');
     duplicate.code = 11000;
-    expect(responseFor(duplicate)).toEqual({
-      message: 'A record with that value already exists',
+    const dup = responseFor(duplicate);
+    expect(dup.status).toBe(409);
+    expect(dup.body).toEqual({
+      success: false,
+      message: 'A record with that value already exists.',
     });
-    expect(responseFor(new jwt.JsonWebTokenError('bad token'))).toEqual({
-      message: 'Invalid or expired token',
+
+    const jwtError = responseFor(new jwt.JsonWebTokenError('bad token'));
+    expect(jwtError.status).toBe(401);
+    expect(jwtError.body).toEqual({
+      success: false,
+      message: 'Your session is invalid or has expired. Please log in again.',
     });
-    expect(responseFor(new Error('private details'))).toEqual({
-      message: 'Internal server error',
+
+    const unknown = responseFor(new Error('private details'));
+    expect(unknown.status).toBe(500);
+    expect(unknown.body).toEqual({
+      success: false,
+      message: 'Something went wrong on our side. Please try again later.',
     });
+    // Internal details must never reach the client
+    expect(JSON.stringify(unknown.body)).not.toContain('private details');
   });
 
   test('fails app initialization with a clear message when JWT_SECRET is missing', () => {

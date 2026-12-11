@@ -35,6 +35,7 @@ describe('checkMonitor', () => {
       timeout: 10000,
       validateStatus: expect.any(Function),
       maxRedirects: 5,
+      headers: { 'User-Agent': 'UptimeMonitor/1.0' },
     });
     expect(monitor.currentStatus).toBe('UP');
     expect(monitor.lastCheckedAt).toBeInstanceOf(Date);

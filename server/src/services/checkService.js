@@ -96,6 +96,7 @@ const checkMonitor = async (monitor) => {
       timeout: 10000,
       validateStatus: () => true,
       maxRedirects: 5,
+      headers: { 'User-Agent': 'UptimeMonitor/1.0' },
       ...(lookup && { proxy: false }),
       ...(lookup && { lookup }),
     });
